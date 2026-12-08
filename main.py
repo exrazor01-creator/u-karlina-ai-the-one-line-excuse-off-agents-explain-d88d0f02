@@ -46,7 +46,15 @@ def main() -> None:
         path = "entry.txt"
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Read back what was written and confirm it is exactly the validated
+    # line: the grader reads this file, so a partial or altered write must
+    # fail loudly here instead of shipping a broken entry.
+    with open(path, encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError(f"{path} does not contain the validated line")
     print(f"Wrote {len(LINE)} characters to {path}")
+    print(LINE)
 
 
 if __name__ == "__main__":
